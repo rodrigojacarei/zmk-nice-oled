@@ -43,16 +43,41 @@ static struct zmk_widget_luna luna_widget;
  * Draw canvas
  **/
 
+#if IS_ENABLED(CONFIG_NICE_OLED_HORIZONTAL)
+LV_IMG_DECLARE(bt);
+LV_IMG_DECLARE(bt_no_signal);
+
+static void draw_horizontal_peripheral(lv_obj_t *canvas, const struct status_state *state) {
+    lv_draw_label_dsc_t lbl;
+    lv_draw_img_dsc_t img_dsc;
+    lv_draw_rect_dsc_t rect_fg;
+    init_label_dsc(&lbl, LVGL_FOREGROUND, &lv_font_unscii_8, LV_TEXT_ALIGN_LEFT);
+    lv_draw_img_dsc_init(&img_dsc);
+    init_rect_dsc(&rect_fg, LVGL_FOREGROUND);
+
+    lv_canvas_draw_img(canvas, 2, 1, state->connected ? &bt : &bt_no_signal, &img_dsc);
+    lv_canvas_draw_text(canvas, 18, 4, 30, &lbl, state->connected ? "OK" : "--");
+
+    char bat_txt[8];
+    snprintf(bat_txt, sizeof(bat_txt), "%d%%", state->battery);
+    lv_canvas_draw_text(canvas, 96, 4, 32, &lbl, bat_txt);
+
+    lv_canvas_draw_rect(canvas, 0, 15, CANVAS_WIDTH, 1, &rect_fg);
+}
+#endif
+
 static void draw_canvas(lv_obj_t *widget, lv_color_t cbuf[], const struct status_state *state) {
     lv_obj_t *canvas = lv_obj_get_child(widget, 0);
 
     // Draw widgets
     draw_background(canvas);
+#if IS_ENABLED(CONFIG_NICE_OLED_HORIZONTAL)
+    draw_horizontal_peripheral(canvas, state);
+#else
     draw_output_status(canvas, state);
     draw_battery_status(canvas, state);
 
     // Rotate for horizontal display
-#if !IS_ENABLED(CONFIG_NICE_OLED_HORIZONTAL)
     rotate_canvas(canvas, cbuf);
 #endif
 }
@@ -146,7 +171,11 @@ int zmk_widget_screen_init(struct zmk_widget_screen *widget, lv_obj_t *parent) {
 
     lv_obj_t *canvas = lv_canvas_create(widget->obj);
     lv_obj_align(canvas, LV_ALIGN_TOP_LEFT, 0, 0);
+#if IS_ENABLED(CONFIG_NICE_OLED_HORIZONTAL)
+    lv_canvas_set_buffer(canvas, widget->cbuf, CANVAS_WIDTH, CANVAS_HEIGHT, LV_IMG_CF_TRUE_COLOR);
+#else
     lv_canvas_set_buffer(canvas, widget->cbuf, CANVAS_HEIGHT, CANVAS_HEIGHT, LV_IMG_CF_TRUE_COLOR);
+#endif
 
     sys_slist_append(&widgets, &widget->node);
 

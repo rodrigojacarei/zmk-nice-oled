@@ -7,7 +7,11 @@
 struct zmk_widget_screen {
     sys_snode_t node;
     lv_obj_t *obj;
+#if IS_ENABLED(CONFIG_NICE_OLED_HORIZONTAL)
+    lv_color_t cbuf[CANVAS_WIDTH * CANVAS_HEIGHT];
+#else
     lv_color_t cbuf[CANVAS_HEIGHT * CANVAS_HEIGHT];
+#endif
     struct status_state state;
 };
 

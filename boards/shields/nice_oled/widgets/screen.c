@@ -854,11 +854,91 @@ static struct zmk_widget_hid_indicators hid_indicators_widget;
  * Draw canvas
  **/
 
+#if IS_ENABLED(CONFIG_NICE_OLED_HORIZONTAL)
+LV_IMG_DECLARE(bt);
+LV_IMG_DECLARE(bt_no_signal);
+LV_IMG_DECLARE(bt_unbonded);
+LV_IMG_DECLARE(usb);
+LV_IMG_DECLARE(gauge);
+
+static void draw_horizontal_central(lv_obj_t *canvas, const struct status_state *state) {
+    lv_draw_label_dsc_t lbl;
+    lv_draw_img_dsc_t img_dsc;
+    lv_draw_rect_dsc_t rect_fg;
+    init_label_dsc(&lbl, LVGL_FOREGROUND, &lv_font_unscii_8, LV_TEXT_ALIGN_LEFT);
+    lv_draw_img_dsc_init(&img_dsc);
+    init_rect_dsc(&rect_fg, LVGL_FOREGROUND);
+
+    /* Top bar: BT/USB icon + active profile number */
+    if (state->selected_endpoint.transport == ZMK_TRANSPORT_USB) {
+        lv_canvas_draw_img(canvas, 2, 1, &usb, &img_dsc);
+    } else {
+        const lv_img_dsc_t *bt_img = &bt;
+        if (!state->active_profile_bonded) {
+            bt_img = &bt_unbonded;
+        } else if (!state->active_profile_connected) {
+            bt_img = &bt_no_signal;
+        }
+        lv_canvas_draw_img(canvas, 2, 1, bt_img, &img_dsc);
+        char prof_txt[4];
+        snprintf(prof_txt, sizeof(prof_txt), "%d", state->active_profile_index + 1);
+        lv_canvas_draw_text(canvas, 18, 4, 16, &lbl, prof_txt);
+    }
+
+    /* Batteries L:% R:% */
+    char bat_l[10];
+    char bat_r[10];
+#if IS_ENABLED(CONFIG_NICE_OLED_WIDGET_CENTRAL_SHOW_BATTERY_PERIPHERAL_AND_CENTRAL)
+    snprintf(bat_l, sizeof(bat_l), "L:%d%%", state->batteries[0].level);
+    snprintf(bat_r, sizeof(bat_r), "R:%d%%", state->batteries[1].level);
+    lv_canvas_draw_text(canvas, 40, 4, 44, &lbl, bat_l);
+    lv_canvas_draw_text(canvas, 88, 4, 40, &lbl, bat_r);
+#else
+    snprintf(bat_l, sizeof(bat_l), "L:%d%%", state->battery);
+    lv_canvas_draw_text(canvas, 40, 4, 44, &lbl, bat_l);
+#endif
+
+    /* Modifiers row (Omarchy GUI, Ctrl, Shift, Alt) */
+#if IS_ENABLED(CONFIG_NICE_OLED_WIDGET_MODIFIERS_INDICATORS_FIXED)
+    uint8_t mods = state->mod_state;
+    const struct {
+        uint8_t mask;
+        const lv_img_dsc_t *icon;
+    } mod_items[4] = {
+        {MOD_LGUI | MOD_RGUI, &win_0},
+        {MOD_LCTL | MOD_RCTL, &control_0},
+        {MOD_LSFT | MOD_RSFT, &shift_0},
+        {MOD_LALT | MOD_RALT, &alt_0},
+    };
+    for (int i = 0; i < 4; i++) {
+        int mx = 2 + i * 17;
+        if (mods & mod_items[i].mask) {
+            lv_canvas_draw_rect(canvas, mx - 1, 18, 16, 16, &rect_fg);
+        }
+        lv_canvas_draw_img(canvas, mx, 19, mod_items[i].icon, &img_dsc);
+    }
+#endif
+
+    /* Layer label */
+    const char *layer_str = (state->layer_label && state->layer_label[0]) ? state->layer_label : "BASE";
+    lv_canvas_draw_text(canvas, 2, 48, 70, &lbl, layer_str);
+
+    /* Gauge + WPM */
+    lv_canvas_draw_img(canvas, 80, 18, &gauge, &img_dsc);
+    char wpm_txt[8];
+    snprintf(wpm_txt, sizeof(wpm_txt), "%d", state->wpm[9]);
+    lv_canvas_draw_text(canvas, 100, 21, 28, &lbl, wpm_txt);
+}
+#endif
+
 static void draw_canvas(lv_obj_t *widget, lv_color_t cbuf[], const struct status_state *state) {
     lv_obj_t *canvas = lv_obj_get_child(widget, 0);
 
     // Draw widgets
     draw_background(canvas);
+#if IS_ENABLED(CONFIG_NICE_OLED_HORIZONTAL)
+    draw_horizontal_central(canvas, state);
+#else
     draw_output_status(canvas, state);
 #if !IS_ENABLED(CONFIG_NICE_OLED_WIDGET_CENTRAL_SHOW_BATTERY_PERIPHERAL_ALL) &&                    \
     !IS_ENABLED(CONFIG_NICE_OLED_WIDGET_CENTRAL_SHOW_BATTERY_PERIPHERAL_ONLY) &&                   \
@@ -894,6 +974,7 @@ static void draw_canvas(lv_obj_t *widget, lv_color_t cbuf[], const struct status
 #if !IS_ENABLED(CONFIG_NICE_OLED_HORIZONTAL)
     rotate_canvas(canvas, cbuf);
 #endif
+#endif /* CONFIG_NICE_OLED_HORIZONTAL */
 }
 
 /**
@@ -1117,7 +1198,11 @@ int zmk_widget_screen_init(struct zmk_widget_screen *widget, lv_obj_t *parent) {
 
     lv_obj_t *canvas = lv_canvas_create(widget->obj);
     lv_obj_align(canvas, LV_ALIGN_TOP_LEFT, 0, 0);
+#if IS_ENABLED(CONFIG_NICE_OLED_HORIZONTAL)
+    lv_canvas_set_buffer(canvas, widget->cbuf, CANVAS_WIDTH, CANVAS_HEIGHT, LV_IMG_CF_TRUE_COLOR);
+#else
     lv_canvas_set_buffer(canvas, widget->cbuf, CANVAS_HEIGHT, CANVAS_HEIGHT, LV_IMG_CF_TRUE_COLOR);
+#endif
 
     sys_slist_append(&widgets, &widget->node);
 

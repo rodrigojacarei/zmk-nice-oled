@@ -50,7 +50,11 @@ if(CONFIG_ZMK_DISPLAY AND CONFIG_NICE_OLED_WIDGET_STATUS)
     endif()
 
     zephyr_library_sources(assets/luna_images.c)
-    zephyr_library_sources(assets/bongo_cat_images.c)
+    if(CONFIG_NICE_OLED_HORIZONTAL)
+      zephyr_library_sources(assets/bongo_cat_images_h.c)
+    else()
+      zephyr_library_sources(assets/bongo_cat_images.c)
+    endif()
 
 
     if(NOT CONFIG_ZMK_SPLIT OR CONFIG_ZMK_SPLIT_ROLE_CENTRAL)
