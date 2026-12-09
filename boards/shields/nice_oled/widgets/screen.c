@@ -892,15 +892,15 @@ static void draw_horizontal_central(lv_obj_t *canvas, const struct status_state 
     char bat_r[10];
 #if IS_ENABLED(CONFIG_NICE_OLED_WIDGET_CENTRAL_SHOW_BATTERY_PERIPHERAL_AND_CENTRAL)
     if (state->batteries[0].usb_present) {
-        lv_canvas_draw_img(canvas, 37, 3, &bolt, &img_dsc);
+        lv_canvas_draw_img(canvas, 35, 3, &bolt, &img_dsc);
     }
-    snprintf(bat_l, sizeof(bat_l), "L:%d%%", state->batteries[0].level);
-    snprintf(bat_r, sizeof(bat_r), "R:%d%%", state->batteries[1].level);
-    lv_canvas_draw_text(canvas, 44, 4, 44, &lbl, bat_l);
-    lv_canvas_draw_text(canvas, 88, 4, 40, &lbl, bat_r);
+    snprintf(bat_l, sizeof(bat_l), "L%d%%", state->batteries[0].level);
+    snprintf(bat_r, sizeof(bat_r), "R%d%%", state->batteries[1].level);
+    lv_canvas_draw_text(canvas, 42, 4, 44, &lbl, bat_l);
+    lv_canvas_draw_text(canvas, 86, 4, 42, &lbl, bat_r);
 #else
-    snprintf(bat_l, sizeof(bat_l), "L:%d%%", state->battery);
-    lv_canvas_draw_text(canvas, 40, 4, 44, &lbl, bat_l);
+    snprintf(bat_l, sizeof(bat_l), "L%d%%", state->battery);
+    lv_canvas_draw_text(canvas, 42, 4, 44, &lbl, bat_l);
 #endif
 
     /* Modifiers row (Omarchy GUI, Ctrl, Shift, Alt) */
@@ -929,24 +929,21 @@ static void draw_horizontal_central(lv_obj_t *canvas, const struct status_state 
     {
         lv_draw_line_dsc_t line_dsc;
         init_line_dsc(&line_dsc, LVGL_FOREGROUND, 1);
-        float max_wpm = 0;
+        float max_wpm = 120.0f;
         for (int i = 0; i < 10; i++) {
             if (state->wpm[i] > max_wpm) {
                 max_wpm = state->wpm[i];
             }
-        }
-        if (max_wpm == 0) {
-            max_wpm = 100;
         }
         float val = state->wpm[9];
         if (val < 0) val = 0;
         if (val > max_wpm) val = max_wpm;
         float angle_rad = (225.0f + (val / max_wpm) * 90.0f) * (3.14159f / 180.0f);
         int cx = 18;
-        int cy = 58;
+        int cy = 54;
         lv_point_t pts[2] = {
-            {cx + (int)(10.0f * cosf(angle_rad)), cy + (int)(10.0f * sinf(angle_rad))},
-            {cx + (int)(19.0f * cosf(angle_rad)), cy + (int)(19.0f * sinf(angle_rad))},
+            {cx + (int)(7.0f * cosf(angle_rad)), cy + (int)(7.0f * sinf(angle_rad))},
+            {cx + (int)(14.0f * cosf(angle_rad)), cy + (int)(14.0f * sinf(angle_rad))},
         };
         lv_canvas_draw_line(canvas, pts, 2, &line_dsc);
     }
