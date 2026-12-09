@@ -855,6 +855,7 @@ static struct zmk_widget_hid_indicators hid_indicators_widget;
  **/
 
 #if IS_ENABLED(CONFIG_NICE_OLED_HORIZONTAL)
+#include <math.h>
 LV_IMG_DECLARE(bt);
 LV_IMG_DECLARE(bt_no_signal);
 LV_IMG_DECLARE(bt_unbonded);
@@ -923,15 +924,39 @@ static void draw_horizontal_central(lv_obj_t *canvas, const struct status_state 
     }
 #endif
 
-    /* Layer label */
-    const char *layer_str = (state->layer_label && state->layer_label[0]) ? state->layer_label : "BASE";
-    lv_canvas_draw_text(canvas, 2, 48, 70, &lbl, layer_str);
-
-    /* Gauge + WPM */
-    lv_canvas_draw_img(canvas, 76, 18, &gauge, &img_dsc);
+    /* Gauge + Needle + WPM (left side below modifiers) */
+    lv_canvas_draw_img(canvas, 2, 38, &gauge, &img_dsc);
+    {
+        lv_draw_line_dsc_t line_dsc;
+        init_line_dsc(&line_dsc, LVGL_FOREGROUND, 1);
+        float max_wpm = 0;
+        for (int i = 0; i < 10; i++) {
+            if (state->wpm[i] > max_wpm) {
+                max_wpm = state->wpm[i];
+            }
+        }
+        if (max_wpm == 0) {
+            max_wpm = 100;
+        }
+        float val = state->wpm[9];
+        if (val < 0) val = 0;
+        if (val > max_wpm) val = max_wpm;
+        float angle_rad = (225.0f + (val / max_wpm) * 90.0f) * (3.14159f / 180.0f);
+        int cx = 18;
+        int cy = 58;
+        lv_point_t pts[2] = {
+            {cx + (int)(10.0f * cosf(angle_rad)), cy + (int)(10.0f * sinf(angle_rad))},
+            {cx + (int)(19.0f * cosf(angle_rad)), cy + (int)(19.0f * sinf(angle_rad))},
+        };
+        lv_canvas_draw_line(canvas, pts, 2, &line_dsc);
+    }
     char wpm_txt[8];
     snprintf(wpm_txt, sizeof(wpm_txt), "%d", state->wpm[9]);
-    lv_canvas_draw_text(canvas, 111, 19, 17, &lbl, wpm_txt);
+    lv_canvas_draw_text(canvas, 39, 40, 28, &lbl, wpm_txt);
+
+    /* Layer label */
+    const char *layer_str = (state->layer_label && state->layer_label[0]) ? state->layer_label : "BASE";
+    lv_canvas_draw_text(canvas, 2, 54, 70, &lbl, layer_str);
 }
 #endif
 
