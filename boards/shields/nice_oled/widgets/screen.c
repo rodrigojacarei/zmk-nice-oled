@@ -933,7 +933,7 @@ static void draw_horizontal_central(lv_obj_t *canvas, const struct status_state 
         float val = state->wpm[9];
         if (val < 0.0f) val = 0.0f;
         if (val > max_wpm) val = max_wpm;
-        float angle_rad = (205.0f + (val / max_wpm) * 130.0f) * (3.14159f / 180.0f);
+        float angle_rad = (192.0f + (val / max_wpm) * 156.0f) * (3.14159f / 180.0f);
         int cx = 18;
         int cy = 48;
         lv_point_t pts[2] = {
