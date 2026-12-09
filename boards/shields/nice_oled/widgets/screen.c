@@ -860,6 +860,7 @@ LV_IMG_DECLARE(bt_no_signal);
 LV_IMG_DECLARE(bt_unbonded);
 LV_IMG_DECLARE(usb);
 LV_IMG_DECLARE(gauge);
+LV_IMG_DECLARE(bolt);
 
 static void draw_horizontal_central(lv_obj_t *canvas, const struct status_state *state) {
     lv_draw_label_dsc_t lbl;
@@ -889,6 +890,9 @@ static void draw_horizontal_central(lv_obj_t *canvas, const struct status_state 
     char bat_l[10];
     char bat_r[10];
 #if IS_ENABLED(CONFIG_NICE_OLED_WIDGET_CENTRAL_SHOW_BATTERY_PERIPHERAL_AND_CENTRAL)
+    if (state->batteries[0].usb_present) {
+        lv_canvas_draw_img(canvas, 32, 3, &bolt, &img_dsc);
+    }
     snprintf(bat_l, sizeof(bat_l), "L:%d%%", state->batteries[0].level);
     snprintf(bat_r, sizeof(bat_r), "R:%d%%", state->batteries[1].level);
     lv_canvas_draw_text(canvas, 40, 4, 44, &lbl, bat_l);

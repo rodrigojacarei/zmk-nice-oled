@@ -46,6 +46,7 @@ static struct zmk_widget_luna luna_widget;
 #if IS_ENABLED(CONFIG_NICE_OLED_HORIZONTAL)
 LV_IMG_DECLARE(bt);
 LV_IMG_DECLARE(bt_no_signal);
+LV_IMG_DECLARE(bolt);
 
 static void draw_horizontal_peripheral(lv_obj_t *canvas, const struct status_state *state) {
     lv_draw_label_dsc_t lbl;
@@ -57,6 +58,10 @@ static void draw_horizontal_peripheral(lv_obj_t *canvas, const struct status_sta
 
     lv_canvas_draw_img(canvas, 2, 1, state->connected ? &bt : &bt_no_signal, &img_dsc);
     lv_canvas_draw_text(canvas, 18, 4, 30, &lbl, state->connected ? "OK" : "--");
+
+    if (state->charging) {
+        lv_canvas_draw_img(canvas, 86, 3, &bolt, &img_dsc);
+    }
 
     char bat_txt[8];
     snprintf(bat_txt, sizeof(bat_txt), "%d%%", state->battery);
