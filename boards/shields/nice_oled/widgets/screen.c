@@ -883,7 +883,7 @@ static void draw_horizontal_central(lv_obj_t *canvas, const struct status_state 
         lv_canvas_draw_img(canvas, 2, 1, bt_img, &img_dsc);
         char prof_txt[4];
         snprintf(prof_txt, sizeof(prof_txt), "%d", state->active_profile_index + 1);
-        lv_canvas_draw_text(canvas, 18, 4, 16, &lbl, prof_txt);
+        lv_canvas_draw_text(canvas, 26, 4, 12, &lbl, prof_txt);
     }
 
     /* Batteries L:% R:% */
@@ -891,11 +891,11 @@ static void draw_horizontal_central(lv_obj_t *canvas, const struct status_state 
     char bat_r[10];
 #if IS_ENABLED(CONFIG_NICE_OLED_WIDGET_CENTRAL_SHOW_BATTERY_PERIPHERAL_AND_CENTRAL)
     if (state->batteries[0].usb_present) {
-        lv_canvas_draw_img(canvas, 32, 3, &bolt, &img_dsc);
+        lv_canvas_draw_img(canvas, 37, 3, &bolt, &img_dsc);
     }
     snprintf(bat_l, sizeof(bat_l), "L:%d%%", state->batteries[0].level);
     snprintf(bat_r, sizeof(bat_r), "R:%d%%", state->batteries[1].level);
-    lv_canvas_draw_text(canvas, 40, 4, 44, &lbl, bat_l);
+    lv_canvas_draw_text(canvas, 44, 4, 44, &lbl, bat_l);
     lv_canvas_draw_text(canvas, 88, 4, 40, &lbl, bat_r);
 #else
     snprintf(bat_l, sizeof(bat_l), "L:%d%%", state->battery);
