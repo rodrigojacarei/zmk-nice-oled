@@ -948,7 +948,19 @@ static void draw_horizontal_central(lv_obj_t *canvas, const struct status_state 
 
     /* Layer label */
     const char *layer_str = (state->layer_label && state->layer_label[0]) ? state->layer_label : "BASE";
-    lv_canvas_draw_text(canvas, 2, 54, 70, &lbl, layer_str);
+    lv_canvas_draw_text(canvas, 2, 54, 36, &lbl, layer_str);
+
+#ifdef CONFIG_NICE_OLED_WIDGET_RAW_HID
+    if (state->is_connected) {
+        char time_txt[8];
+        snprintf(time_txt, sizeof(time_txt), "%02d:%02d", state->hour, state->minute);
+        lv_canvas_draw_text(canvas, 76, 16, 48, &lbl, time_txt);
+
+        char vol_txt[8];
+        snprintf(vol_txt, sizeof(vol_txt), "V%d%%", state->volume);
+        lv_canvas_draw_text(canvas, 40, 54, 36, &lbl, vol_txt);
+    }
+#endif
 }
 #endif
 
