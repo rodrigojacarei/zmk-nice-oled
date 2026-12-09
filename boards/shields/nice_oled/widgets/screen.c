@@ -891,7 +891,9 @@ static void draw_canvas(lv_obj_t *widget, lv_color_t cbuf[], const struct status
 #endif // <-- NUEVO
 
     // Rotate for horizontal display
+#if !IS_ENABLED(CONFIG_NICE_OLED_HORIZONTAL)
     rotate_canvas(canvas, cbuf);
+#endif
 }
 
 /**

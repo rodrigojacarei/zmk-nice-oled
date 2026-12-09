@@ -149,8 +149,24 @@ const lv_img_dsc_t *pokemon_imgs[] = {
     &pokemon_28, &pokemon_29, &pokemon_30, &pokemon_31, &pokemon_32, &pokemon_33, &pokemon_34,
     &pokemon_35, &pokemon_36, &pokemon_37, &pokemon_38, &pokemon_39, &pokemon_40, &pokemon_41,
     &pokemon_42, &pokemon_43, &pokemon_44, &pokemon_45, &pokemon_46, &pokemon_47};
+#elif IS_ENABLED(CONFIG_NICE_OLED_WIDGET_ANIMATION_PERIPHERAL_GOKU)
+LV_IMG_DECLARE(goku_00);
+LV_IMG_DECLARE(goku_01);
+LV_IMG_DECLARE(goku_02);
+LV_IMG_DECLARE(goku_03);
+LV_IMG_DECLARE(goku_04);
+
+const lv_img_dsc_t *goku_imgs[] = {&goku_00, &goku_01, &goku_02, &goku_03, &goku_04};
 #else
 #endif
+#elif IS_ENABLED(CONFIG_NICE_OLED_WIDGET_ANIMATION_PERIPHERAL_GOKU)
+LV_IMG_DECLARE(goku_00);
+LV_IMG_DECLARE(goku_01);
+LV_IMG_DECLARE(goku_02);
+LV_IMG_DECLARE(goku_03);
+LV_IMG_DECLARE(goku_04);
+
+const lv_img_dsc_t *goku_imgs[] = {&goku_00, &goku_01, &goku_02, &goku_03, &goku_04};
 #else // IS_ENABLED(CONFIG_NICE_OLED_WIDGET_ANIMATION_PERIPHERAL)
       // IS_ENABLED(CONFIG_NICE_OLED_WIDGET_STATIC_IMAGE_PERIPHERAL)
 
@@ -162,6 +178,14 @@ LV_IMG_DECLARE(vim);
 LV_IMG_DECLARE(vip_marcos);
 #define FIXED_IMAGE_VIP_MARCOS &vip_marcos
 
+#elif IS_ENABLED(CONFIG_NICE_OLED_WIDGET_ANIMATION_PERIPHERAL_GOKU)
+LV_IMG_DECLARE(goku_00);
+LV_IMG_DECLARE(goku_01);
+LV_IMG_DECLARE(goku_02);
+LV_IMG_DECLARE(goku_03);
+LV_IMG_DECLARE(goku_04);
+
+const lv_img_dsc_t *goku_imgs[] = {&goku_00, &goku_01, &goku_02, &goku_03, &goku_04};
 #else
 
 LV_IMG_DECLARE(vim);
@@ -186,6 +210,16 @@ void draw_animation(lv_obj_t *canvas, struct zmk_widget_screen *widget) {
     lv_animimg_set_src(art, (const void **)spaceman_imgs, 20);
 #elif IS_ENABLED(CONFIG_NICE_OLED_WIDGET_ANIMATION_PERIPHERAL_POKEMON)
     lv_animimg_set_src(art, (const void **)pokemon_imgs, 48);
+#elif IS_ENABLED(CONFIG_NICE_OLED_WIDGET_ANIMATION_PERIPHERAL_GOKU)
+    lv_animimg_set_src(art, (const void **)goku_imgs, 5);
+#elif IS_ENABLED(CONFIG_NICE_OLED_WIDGET_ANIMATION_PERIPHERAL_GOKU)
+LV_IMG_DECLARE(goku_00);
+LV_IMG_DECLARE(goku_01);
+LV_IMG_DECLARE(goku_02);
+LV_IMG_DECLARE(goku_03);
+LV_IMG_DECLARE(goku_04);
+
+const lv_img_dsc_t *goku_imgs[] = {&goku_00, &goku_01, &goku_02, &goku_03, &goku_04};
 #else
     lv_animimg_set_src(art, (const void **)crystal_imgs, 16);
 #endif
@@ -193,6 +227,14 @@ void draw_animation(lv_obj_t *canvas, struct zmk_widget_screen *widget) {
     lv_animimg_set_repeat_count(art, LV_ANIM_REPEAT_INFINITE);
     lv_animimg_start(art);
 
+#elif IS_ENABLED(CONFIG_NICE_OLED_WIDGET_ANIMATION_PERIPHERAL_GOKU)
+LV_IMG_DECLARE(goku_00);
+LV_IMG_DECLARE(goku_01);
+LV_IMG_DECLARE(goku_02);
+LV_IMG_DECLARE(goku_03);
+LV_IMG_DECLARE(goku_04);
+
+const lv_img_dsc_t *goku_imgs[] = {&goku_00, &goku_01, &goku_02, &goku_03, &goku_04};
 #else // IS_ENABLED(CONFIG_NICE_OLED_WIDGET_ANIMATION_PERIPHERAL)
       // IS_ENABLED(CONFIG_NICE_OLED_WIDGET_STATIC_IMAGE_PERIPHERAL)
 
@@ -200,6 +242,14 @@ void draw_animation(lv_obj_t *canvas, struct zmk_widget_screen *widget) {
     lv_img_set_src(art, FIXED_IMAGE_VIM);
 #elif IS_ENABLED(CONFIG_NICE_OLED_WIDGET_STATIC_IMAGE_PERIPHERAL_VIP_MARCOS)
     lv_img_set_src(art, FIXED_IMAGE_VIP_MARCOS);
+#elif IS_ENABLED(CONFIG_NICE_OLED_WIDGET_ANIMATION_PERIPHERAL_GOKU)
+LV_IMG_DECLARE(goku_00);
+LV_IMG_DECLARE(goku_01);
+LV_IMG_DECLARE(goku_02);
+LV_IMG_DECLARE(goku_03);
+LV_IMG_DECLARE(goku_04);
+
+const lv_img_dsc_t *goku_imgs[] = {&goku_00, &goku_01, &goku_02, &goku_03, &goku_04};
 #else
     int length = sizeof(crystal_imgs) / sizeof(crystal_imgs[0]);
     srand(k_uptime_get_32());
