@@ -933,12 +933,12 @@ static void draw_horizontal_central(lv_obj_t *canvas, const struct status_state 
         float val = state->wpm[9];
         if (val < 0.0f) val = 0.0f;
         if (val > max_wpm) val = max_wpm;
-        float angle_rad = (225.0f + (val / max_wpm) * 90.0f) * (3.14159f / 180.0f);
+        float angle_rad = (235.0f + (val / max_wpm) * 70.0f) * (3.14159f / 180.0f);
         int cx = 18;
         int cy = 53;
         lv_point_t pts[2] = {
-            {cx + (int)(6.0f * cosf(angle_rad)), cy + (int)(6.0f * sinf(angle_rad))},
-            {cx + (int)(13.0f * cosf(angle_rad)), cy + (int)(13.0f * sinf(angle_rad))},
+            {cx + (int)(5.0f * cosf(angle_rad)), cy + (int)(5.0f * sinf(angle_rad))},
+            {cx + (int)(11.0f * cosf(angle_rad)), cy + (int)(11.0f * sinf(angle_rad))},
         };
         lv_canvas_draw_line(canvas, pts, 2, &line_dsc);
     }
