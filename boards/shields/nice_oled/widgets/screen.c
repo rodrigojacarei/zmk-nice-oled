@@ -924,10 +924,10 @@ static void draw_horizontal_central(lv_obj_t *canvas, const struct status_state 
     lv_canvas_draw_text(canvas, 2, 48, 70, &lbl, layer_str);
 
     /* Gauge + WPM */
-    lv_canvas_draw_img(canvas, 80, 18, &gauge, &img_dsc);
+    lv_canvas_draw_img(canvas, 76, 18, &gauge, &img_dsc);
     char wpm_txt[8];
     snprintf(wpm_txt, sizeof(wpm_txt), "%d", state->wpm[9]);
-    lv_canvas_draw_text(canvas, 100, 21, 28, &lbl, wpm_txt);
+    lv_canvas_draw_text(canvas, 111, 19, 17, &lbl, wpm_txt);
 }
 #endif
 

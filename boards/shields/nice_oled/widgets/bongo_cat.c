@@ -149,6 +149,7 @@ ZMK_SUBSCRIPTION(widget_wpm_bongo_cat, zmk_wpm_state_changed);
 
 int zmk_widget_wpm_bongo_cat_init(struct zmk_widget_wpm_bongo_cat *widget, lv_obj_t *parent) {
     widget->obj = lv_animimg_create(parent);
+    set_animation(widget->obj, (struct wpm_bongo_cat_status_state){.wpm = 0});
     lv_obj_center(widget->obj);
 
     sys_slist_append(&widgets, &widget->node);
